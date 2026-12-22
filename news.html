@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mausam360 | News & Updates</title>
+
+    <style>
+        /* ---------- BASIC RESET ---------- */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f8fb;
+            color: #222;
+        }
+
+
+        /* ---------- NAVBAR ---------- */
+
+        nav {
+            background: #102a43;
+            padding: 18px 50px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #4dd0e1;
+        }
+
+        nav ul {
+            list-style: none;
+
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        nav ul li a:hover {
+            color: #4dd0e1;
+        }
+
+
+        /* ---------- PAGE HEADER ---------- */
+
+        .news-header {
+            background: linear-gradient(135deg, #dff6ff, #ffffff);
+
+            text-align: center;
+
+            padding: 45px 20px;
+
+            border-bottom: 1px solid #d5e5ed;
+        }
+
+        .news-header h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .news-header p {
+            color: #607d8b;
+            font-size: 17px;
+        }
+
+
+        /* ---------- BREAKING NEWS ---------- */
+
+        .breaking {
+            background: #e53935;
+            color: white;
+
+            padding: 12px 20px;
+
+            display: flex;
+            align-items: center;
+            gap: 15px;
+
+            overflow: hidden;
+        }
+
+        .breaking-title {
+            background: white;
+            color: #e53935;
+
+            padding: 6px 12px;
+
+            font-weight: bold;
+            border-radius: 5px;
+
+            white-space: nowrap;
+        }
+
+        .breaking-text {
+            animation: moveNews 12s linear infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes moveNews {
+
+            0% {
+                transform: translateX(100%);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+
+        }
+
+
+        /* ---------- MAIN CONTAINER ---------- */
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+
+            margin: 35px auto;
+        }
+
+
+        /* ---------- SEARCH ---------- */
+
+        .search-box {
+            background: white;
+
+            padding: 20px;
+
+            border-radius: 12px;
+
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+            display: flex;
+            gap: 10px;
+
+            margin-bottom: 30px;
+        }
+
+        .search-box input {
+            flex: 1;
+
+            padding: 13px;
+
+            border: 1px solid #ccd9e0;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+        }
+
+        .search-box button {
+            background: #102a43;
+            color: white;
+
+            border: none;
+
+            padding: 0 22px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+        }
+
+        .search-box button:hover {
+            background: #167d9a;
+        }
+
+
+        /* ---------- FEATURED NEWS ---------- */
+
+        .featured {
+            background: linear-gradient(135deg, #102a43, #167d9a);
+
+            color: white;
+
+            border-radius: 18px;
+
+            padding: 35px;
+
+            margin-bottom: 35px;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .featured::after {
+            content: "🌧️";
+
+            position: absolute;
+
+            right: 35px;
+            bottom: 5px;
+
+            font-size: 100px;
+
+            opacity: 0.15;
+        }
+
+        .featured-tag {
+            display: inline-block;
+
+            background: #ffca28;
+            color: #222;
+
+            padding: 6px 12px;
+
+            border-radius: 20px;
+
+            font-size: 13px;
+            font-weight: bold;
+
+            margin-bottom: 15px;
+        }
+
+        .featured h2 {
+            font-size: 30px;
+
+            max-width: 700px;
+
+            margin-bottom: 12px;
+        }
+
+        .featured p {
+            max-width: 700px;
+
+            line-height: 1.6;
+
+            color: #e0f7fa;
+        }
+
+
+        /* ---------- NEWS TITLE ---------- */
+
+        .section-title {
+            font-size: 25px;
+
+            margin-bottom: 20px;
+
+            border-left: 5px solid #e53935;
+
+            padding-left: 12px;
+        }
+
+
+        /* ---------- NEWS GRID ---------- */
+
+        .news-grid {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 22px;
+        }
+
+
+        /* ---------- NEWS CARD ---------- */
+
+        .news-card {
+            background: #a2e7f0;
+
+            border-radius: 15px;
+
+            padding: 22px;
+
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+
+            transition: 0.3s;
+
+            border-top: 4px solid #4dd0e1;
+        }
+
+        .news-card:hover {
+            transform: translateY(-8px);
+
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .news-icon {
+            font-size: 35px;
+
+            margin-bottom: 15px;
+        }
+
+        .category {
+            color: #e53935;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            text-transform: uppercase;
+
+            margin-bottom: 8px;
+        }
+
+        .news-card h3 {
+            font-size: 19px;
+
+            margin-bottom: 10px;
+        }
+
+        .news-card p {
+            color: #607d8b;
+
+            line-height: 1.5;
+
+            font-size: 14px;
+        }
+
+        .date {
+            margin-top: 15px;
+
+            font-size: 12px;
+
+            color: #999;
+        }
+
+
+        /* ---------- PROTOTYPE NOTE ---------- */
+
+        .prototype-note {
+            margin-top: 35px;
+
+            background: #fff8e1;
+
+            border-left: 5px solid #ffb300;
+
+            padding: 18px;
+
+            border-radius: 8px;
+
+            color: #6d5700;
+        }
+
+
+        /* ---------- FOOTER ---------- */
+
+        footer {
+            background: #102a43;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 22px;
+
+            margin-top: 50px;
+
+            font-size: 14px;
+        }
+
+
+        /* ---------- RESPONSIVE DESIGN ---------- */
+
+        @media (max-width: 800px) {
+
+            nav {
+                padding: 15px 20px;
+
+                flex-direction: column;
+
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 12px;
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+            .news-header h1 {
+                font-size: 30px;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box button {
+                padding: 12px;
+            }
+
+            .featured h2 {
+                font-size: 24px;
+            }
+
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- ---------- NAVBAR ---------- -->
+
+    <nav>
+
+        <div class="logo">
+            Mausam<span>360</span>
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="weather.html">Weather</a>
+            </li>
+
+            <li>
+                <a href="alerts.html">Alerts</a>
+            </li>
+
+            <li>
+                <a href="affected-area.html">Affected Areas</a>
+            </li>
+
+            <li>
+                <a href="news.html">News</a>
+            </li>
+
+            <li>
+                <a href="verify.html">Verify</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- ---------- HEADER ---------- -->
+
+    <section class="news-header">
+
+        <h1>📰 Weather & Disaster News</h1>
+
+        <p>
+            Stay informed about weather events, warnings and disaster updates.
+        </p>
+
+    </section>
+
+
+    <!-- ---------- BREAKING NEWS ---------- -->
+
+    <div class="breaking">
+
+        <span class="breaking-title">
+            🔴 BREAKING
+        </span>
+
+        <span class="breaking-text">
+            Weather updates • Disaster alerts • Emergency information • Stay safe • Stay informed
+        </span>
+
+    </div>
+
+
+    <!-- ---------- MAIN CONTENT ---------- -->
+
+    <div class="container">
+
+
+        <!-- SEARCH -->
+
+        <div class="search-box">
+
+            <input type="text" id="newsSearch" placeholder="Search news by city or topic...">
+
+            <button onclick="searchNews()">
+                🔍 Search
+            </button>
+
+        </div>
+
+
+        <!-- FEATURED NEWS -->
+
+        <div class="featured">
+
+            <span class="featured-tag">
+                ⭐ FEATURED UPDATE
+            </span>
+
+            <h2>
+                Weather conditions and disaster updates at your fingertips
+            </h2>
+
+            <p>
+                Mausam360 brings important weather and disaster information
+                together in one place so users can quickly understand
+                changing situations and stay prepared.
+            </p>
+
+        </div>
+
+
+        <!-- NEWS SECTION -->
+
+        <h2 class="section-title">
+            Latest Updates
+        </h2>
+
+
+        <div class="news-grid">
+
+
+            <!-- CARD 1 -->
+
+            <div class="news-card">
+
+                <div class="news-icon">
+                    🌧️
+                </div>
+
+                <div class="category">
+                    Weather
+                </div>
+
+                <h3>
+                    Heavy rainfall monitoring update
+                </h3>
+
+                <p>
+                    Weather conditions are being monitored across
+                    different regions. Users should follow official
+                    weather advisories when planning travel.
+                </p>
+
+                <div class="date">
+                    🕐 Demo Update • Today
+                </div>
+
+            </div>
+
+
+            <!-- CARD 2 -->
+
+            <div class="news-card">
+
+                <div class="news-icon">
+                    🌊
+                </div>
+
+                <div class="category">
+                    Disaster
+                </div>
+
+                <h3>
+                    Flood-prone areas under observation
+                </h3>
+
+                <p>
+                    Low-lying locations can experience water accumulation
+                    during heavy rainfall. Residents should remain alert
+                    to official warnings.
+                </p>
+
+                <div class="date">
+                    🕐 Demo Update • Today
+                </div>
+
+            </div>
+
+
+            <!-- CARD 3 -->
+
+            <div class="news-card">
+
+                <div class="news-icon">
+                    🌪️
+                </div>
+
+                <div class="category">
+                    Safety
+                </div>
+
+                <h3>
+                    Stay prepared during severe weather
+                </h3>
+
+                <p>
+                    Keep emergency contacts, essential supplies and
+                    important documents ready during severe weather
+                    situations.
+                </p>
+
+                <div class="date">
+                    🕐 Demo Update • Today
+                </div>
+
+            </div>
+
+
+            <!-- CARD 4 -->
+
+            <div class="news-card">
+
+                <div class="news-icon">
+                    🌡️
+                </div>
+
+                <div class="category">
+                    Climate
+                </div>
+
+                <h3>
+                    Temperature changes being monitored
+                </h3>
+
+                <p>
+                    Temperature variations can influence local weather
+                    conditions. Check updated forecasts before outdoor
+                    activities.
+                </p>
+
+                <div class="date">
+                    🕐 Demo Update • Today
+                </div>
+
+            </div>
+
+
+            <!-- CARD 5 -->
+
+            <div class="news-card">
+
+                <div class="news-icon">
+                    ⚡
+                </div>
+
+                <div class="category">
+                    Alert
+                </div>
+
+                <h3>
+                    Understanding weather warnings
+                </h3>
+
+                <p>
+                    Different alert levels indicate different levels of
+                    risk. Always refer to official authorities for
+                    emergency instructions.
+                </p>
+
+                <div class="date">
+                    🕐 Demo Update • Today
+                </div>
+
+            </div>
+
+
+            <!-- CARD 6 -->
+
+            <div class="news-card">
+
+                <div class="news-icon">
+                    🛡️
+                </div>
+
+                <div class="category">
+                    Safety
+                </div>
+
+                <h3>
+                    Preparedness can reduce disaster risk
+                </h3>
+
+                <p>
+                    Knowing emergency routes and keeping essential
+                    supplies ready can help communities respond
+                    better during disasters.
+                </p>
+
+                <div class="date">
+                    🕐 Demo Update • Today
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROTOTYPE NOTE -->
+
+        <div class="prototype-note">
+
+            <strong>ℹ️ Prototype Notice:</strong>
+
+            The news displayed on this page is demonstration content
+            created for the Mausam360 prototype. In the next stage,
+            verified real-time weather and disaster news sources can
+            be integrated.
+
+        </div>
+
+    </div>
+
+
+    <!-- ---------- FOOTER ---------- -->
+
+    <footer>
+
+        © 2026 Mausam360 | Weather & Disaster Information Hub
+
+    </footer>
+
+
+    <!-- ---------- JAVASCRIPT ---------- -->
+
+    <script>
+
+        function searchNews() {
+
+            const search =
+                document.getElementById("newsSearch").value;
+
+            if (search.trim() === "") {
+
+                alert("Please enter a city or topic to search.");
+
+                return;
+            }
+
+            alert(
+                "Searching news for: " +
+                search +
+                "\n\nReal-time news search will be connected later."
+            );
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

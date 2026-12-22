@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mausam360 | Weather & Disaster Information Hub</title>
+
+
+    <style>
+        /* ================= BASIC RESET ================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #222;
+            background: #f4f8fb;
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            background: white;
+
+            padding: 18px 6%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+
+            position: relative;
+
+            z-index: 10;
+        }
+
+
+        /* LOGO */
+
+        .logo {
+            font-size: 30px;
+
+            font-weight: bold;
+
+            color: #1976b5;
+        }
+
+
+        .logo span {
+            color: #00a99d;
+        }
+
+
+        /* NAVIGATION */
+
+        nav ul {
+            list-style: none;
+
+            display: flex;
+
+            flex-direction: row;
+
+            align-items: center;
+
+            gap: 30px;
+
+            margin: 0;
+
+            padding: 0;
+        }
+
+
+        nav ul li {
+            list-style: none;
+        }
+
+
+        nav ul li a {
+            text-decoration: none;
+
+            color: #333;
+
+            font-size: 16px;
+
+            font-weight: 500;
+
+            transition: 0.3s;
+        }
+
+
+        nav ul li a:hover {
+            color: #00a99d;
+        }
+
+
+        /* ================= HERO SECTION ================= */
+
+        .hero {
+
+            min-height: 670px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 50px;
+
+            padding: 70px 6%;
+
+
+            /* WEATHER BACKGROUND IMAGE */
+
+            background-image:
+
+                linear-gradient(rgba(230, 247, 255, 0.55),
+                    rgba(240, 252, 255, 0.60)),
+
+                url("assets/home-bg.jpg");
+
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-repeat: no-repeat;
+
+            position: relative;
+        }
+
+
+        /* ================= HERO LEFT ================= */
+
+        .hero-content {
+            width: 60%;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        .hero-content h1 {
+
+            font-size: 62px;
+
+            line-height: 1.12;
+
+            color: #143b59;
+
+            margin-bottom: 25px;
+        }
+
+
+        .hero-content h1 span {
+            color: #00a99d;
+        }
+
+
+        .hero-content p {
+
+            font-size: 20px;
+
+            line-height: 1.7;
+
+            color: #36586d;
+
+            max-width: 720px;
+
+            margin-bottom: 35px;
+        }
+
+
+        /* ================= BUTTONS ================= */
+
+        .hero-buttons {
+
+            display: flex;
+
+            gap: 15px;
+        }
+
+
+        .btn {
+
+            padding: 15px 28px;
+
+            border-radius: 8px;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            text-decoration: none;
+
+            display: inline-block;
+
+            transition: 0.3s;
+
+            cursor: pointer;
+        }
+
+
+        /* CHECK WEATHER BUTTON */
+
+        .primary-btn {
+
+            background: #1976b5;
+
+            color: white;
+
+            border: 2px solid #1976b5;
+        }
+
+
+        .primary-btn:hover {
+
+            background: #125d91;
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 7px 15px rgba(25, 118, 181, 0.3);
+        }
+
+
+        /* VIEW ALERTS BUTTON */
+
+        .secondary-btn {
+
+            background: rgba(255, 255, 255, 0.9);
+
+            color: #1976b5;
+
+            border: 2px solid #1976b5;
+        }
+
+
+        .secondary-btn:hover {
+
+            background: #eaf7ff;
+
+            transform: translateY(-3px);
+        }
+
+
+        /* ================= WEATHER CARD ================= */
+
+        .weather-card {
+
+            width: 370px;
+
+            min-height: 490px;
+
+            background: rgba(255, 255, 255, 0.92);
+
+            border-radius: 28px;
+
+            padding: 35px;
+
+            text-align: center;
+
+            box-shadow:
+                0 15px 40px rgba(0, 0, 0, 0.15);
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            transition: 0.3s;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        .weather-card:hover {
+
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 20px 45px rgba(0, 0, 0, 0.20);
+        }
+
+
+        /* ================= WEATHER ICON ================= */
+
+        .weather-icon {
+
+            font-size: 75px;
+
+            margin-bottom: 20px;
+
+            animation: weatherFloat 3s ease-in-out infinite;
+        }
+
+
+        @keyframes weatherFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+        }
+
+
+        /* ================= WEATHER TEXT ================= */
+
+        .weather-card h2 {
+
+            font-size: 27px;
+
+            color: #162f45;
+
+            margin-bottom: 8px;
+        }
+
+
+        .location {
+
+            font-size: 17px;
+
+            color: #444;
+
+            margin-bottom: 25px;
+        }
+
+
+        .temperature {
+
+            font-size: 62px;
+
+            font-weight: bold;
+
+            color: #1976b5;
+
+            margin-bottom: 15px;
+        }
+
+
+        .condition {
+
+            font-size: 19px;
+
+            color: #222;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* ================= WEATHER DETAILS ================= */
+
+        .weather-details {
+
+            width: 100%;
+
+            border-top: 1px solid #ddd;
+
+            padding-top: 22px;
+
+            display: flex;
+
+            justify-content: space-between;
+        }
+
+
+        .weather-detail {
+
+            text-align: center;
+
+            flex: 1;
+        }
+
+
+        .weather-detail strong {
+
+            display: block;
+
+            font-size: 17px;
+
+            color: #222;
+
+            margin-bottom: 7px;
+        }
+
+
+        .weather-detail span {
+
+            font-size: 14px;
+
+            color: #444;
+        }
+
+
+        /* ================================================= */
+        /*       EMERGENCY & HELPLINES SECTION              */
+        /* ================================================= */
+
+        .emergency-section {
+
+            background: #fff1f1;
+
+            padding: 50px 6%;
+
+            text-align: center;
+
+            border-top: 1px solid #ffd6d6;
+
+            border-bottom: 1px solid #ffd6d6;
+        }
+
+
+        .emergency-box {
+
+            max-width: 1100px;
+
+            margin: auto;
+
+            background: #d93636;
+
+            color: white;
+
+            border-radius: 20px;
+
+            padding: 35px 30px;
+
+            box-shadow:
+                0 10px 30px rgba(180, 0, 0, 0.18);
+        }
+
+
+        .emergency-box h2 {
+
+            font-size: 30px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .emergency-box>p {
+
+            font-size: 15px;
+
+            opacity: 0.95;
+
+            margin-bottom: 30px;
+        }
+
+
+        /* ================= HELPLINE CARDS ================= */
+
+        .helpline-cards {
+
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+
+        .helpline-card {
+
+            background: white;
+
+            color: #333;
+
+            padding: 25px 15px;
+
+            border-radius: 14px;
+
+            transition: 0.3s;
+        }
+
+
+        .helpline-card:hover {
+
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+
+        .helpline-icon {
+
+            font-size: 35px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .helpline-card h3 {
+
+            color: #143b59;
+
+            font-size: 18px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .helpline-number {
+
+            display: block;
+
+            font-size: 26px;
+
+            font-weight: bold;
+
+            color: #d93636;
+
+            margin-bottom: 8px;
+        }
+
+
+        .helpline-card span {
+
+            color: #607d8b;
+
+            font-size: 13px;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+
+            background: #143b59;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 22px;
+
+            font-size: 14px;
+        }
+
+
+        /* ================= TABLET ================= */
+
+        @media (max-width: 900px) {
+
+            nav {
+
+                flex-direction: column;
+
+                gap: 18px;
+
+                padding: 18px 20px;
+            }
+
+
+            nav ul {
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+
+                gap: 18px;
+            }
+
+
+            .hero {
+
+                flex-direction: column;
+
+                text-align: center;
+
+                padding: 60px 25px;
+
+                min-height: auto;
+            }
+
+
+            .hero-content {
+
+                width: 100%;
+            }
+
+
+            .hero-content h1 {
+
+                font-size: 45px;
+            }
+
+
+            .hero-content p {
+
+                margin-left: auto;
+
+                margin-right: auto;
+            }
+
+
+            .hero-buttons {
+
+                justify-content: center;
+            }
+
+
+            .weather-card {
+
+                width: min(370px, 100%);
+            }
+
+
+            .helpline-cards {
+
+                grid-template-columns: 1fr;
+
+                max-width: 450px;
+
+                margin: auto;
+            }
+
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 500px) {
+
+            .logo {
+
+                font-size: 25px;
+            }
+
+
+            nav ul {
+
+                gap: 12px;
+            }
+
+
+            nav ul li a {
+
+                font-size: 14px;
+            }
+
+
+            .hero-content h1 {
+
+                font-size: 36px;
+            }
+
+
+            .hero-content p {
+
+                font-size: 16px;
+            }
+
+
+            .hero-buttons {
+
+                flex-direction: column;
+            }
+
+
+            .btn {
+
+                width: 100%;
+            }
+
+
+            .weather-card {
+
+                padding: 25px;
+
+                min-height: 450px;
+            }
+
+
+            .temperature {
+
+                font-size: 52px;
+            }
+
+
+            .emergency-box {
+
+                padding: 30px 18px;
+            }
+
+
+            .emergency-box h2 {
+
+                font-size: 26px;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav>
+
+
+        <div class="logo">
+
+            Mausam<span>360</span>
+
+        </div>
+
+
+        <ul>
+
+
+            <li>
+                <a href="index.html">
+                    Home
+                </a>
+            </li>
+
+
+            <li>
+                <a href="weather.html">
+                    Weather
+                </a>
+            </li>
+
+
+            <li>
+                <a href="alerts.html">
+                    Alerts
+                </a>
+            </li>
+
+
+            <li>
+                <a href="affected-area.html">
+                    Affected Areas
+                </a>
+            </li>
+
+
+            <li>
+                <a href="news.html">
+                    News
+                </a>
+            </li>
+
+            <li>
+                <a href="verify.html">
+                    Verify
+                </a>
+            </li>
+
+
+        </ul>
+
+    </nav>
+
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <section class="hero">
+
+
+        <!-- LEFT CONTENT -->
+
+        <div class="hero-content">
+
+
+            <h1>
+
+                Your Complete
+
+                <br>
+
+                <span>Weather & Disaster</span>
+
+                <br>
+
+                Information Hub
+
+            </h1>
+
+
+            <p>
+
+                Mausam360 brings weather information, disaster alerts,
+                affected locations and important updates together in
+                one simple and reliable platform.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+
+                <a href="weather.html" class="btn primary-btn">
+                    Check Weather
+                </a>
+
+
+                <a href="alerts.html" class="btn secondary-btn">
+                    View Alerts
+                </a>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- RIGHT WEATHER CARD -->
+
+        <div class="weather-card">
+
+
+            <div class="weather-icon">
+                ☀️
+            </div>
+
+
+            <h2>
+                Current Weather
+            </h2>
+
+
+            <div class="location">
+                Ahmedabad, Gujarat
+            </div>
+
+
+            <div class="temperature">
+                28°C
+            </div>
+
+
+            <div class="condition">
+                Partly Cloudy
+            </div>
+
+
+            <div class="weather-details">
+
+
+                <div class="weather-detail">
+
+                    <strong>
+                        💧 65%
+                    </strong>
+
+                    <span>
+                        Humidity
+                    </span>
+
+                </div>
+
+
+                <div class="weather-detail">
+
+                    <strong>
+                        💨 12 km/h
+                    </strong>
+
+                    <span>
+                        Wind
+                    </span>
+
+                </div>
+
+
+                <div class="weather-detail">
+
+                    <strong>
+                        🌡️ 1012 hPa
+                    </strong>
+
+                    <span>
+                        Pressure
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!--          EMERGENCY & HELPLINES SECTION            -->
+    <!-- ================================================= -->
+
+    <section class="emergency-section">
+
+
+        <div class="emergency-box">
+
+
+            <h2>
+                🚨 Emergency & Helplines
+            </h2>
+
+
+            <p>
+                Important contacts for emergencies,
+                fact-checking and Mausam360 support.
+            </p>
+
+
+            <div class="helpline-cards">
+
+
+                <!-- NATIONAL EMERGENCY -->
+
+                <div class="helpline-card">
+
+
+                    <div class="helpline-icon">
+                        🚨
+                    </div>
+
+
+                    <h3>
+                        National Emergency
+                    </h3>
+
+
+                    <strong class="helpline-number">
+                        112
+                    </strong>
+
+
+                    <span>
+                        National Emergency Number
+                    </span>
+
+
+                </div>
+
+
+
+                <!-- PIB FACT CHECK -->
+
+                <div class="helpline-card">
+
+
+                    <div class="helpline-icon">
+                        📱
+                    </div>
+
+
+                    <h3>
+                        PIB Fact Check
+                    </h3>
+
+
+                    <strong class="helpline-number">
+                        8799711259
+                    </strong>
+
+
+                    <span>
+                        Report suspicious Government-related information
+                    </span>
+
+
+                </div>
+
+
+
+                <!-- MAUSAM360 HELPLINE -->
+
+                <div class="helpline-card">
+
+
+                    <div class="helpline-icon">
+                        ☎️
+                    </div>
+
+
+                    <h3>
+                        Mausam360 Helpline
+                    </h3>
+
+
+                    <strong class="helpline-number">
+                        9328690735
+                    </strong>
+
+
+                    <span>
+                        Mausam360 support & assistance
+                    </span>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        © 2026 Mausam360 | Weather & Disaster Information Hub
+
+    </footer>
+
+
+</body>
+
+</html>

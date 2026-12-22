@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mausam360 | Verify Information</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f9fc;
+            color: #263238;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            background: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #143b59;
+        }
+
+        .logo span {
+            color: #2196f3;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #37474f;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links .active {
+            color: #2196f3;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            text-align: center;
+            padding: 65px 20px 35px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            color: #143b59;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #2196f3;
+        }
+
+        .hero p {
+            max-width: 720px;
+            margin: auto;
+            color: #607d8b;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        /* ================= MAIN CONTAINER ================= */
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto 60px;
+            padding: 0 20px;
+        }
+
+        /* ================= VERIFY BOX ================= */
+
+        .verify-box {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .verify-box h2 {
+            color: #143b59;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .instruction {
+            color: #607d8b;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 180px;
+            resize: vertical;
+            border: 2px solid #d7e3ea;
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 16px;
+            line-height: 1.6;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        textarea:focus {
+            border-color: #2196f3;
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+        }
+
+        .verify-btn {
+            margin-top: 20px;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #2196f3;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .verify-btn:hover {
+            background: #1976d2;
+            transform: translateY(-2px);
+        }
+
+        /* ================= EXAMPLES ================= */
+
+        .examples {
+            margin-top: 18px;
+            color: #607d8b;
+        }
+
+        .example-btn {
+            border: 1px solid #c9e2f5;
+            background: #eef8ff;
+            color: #1976d2;
+            padding: 9px 15px;
+            border-radius: 20px;
+            margin: 7px 5px 0 0;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .example-btn:hover {
+            background: #dcefff;
+        }
+
+        /* ================= RESULT ================= */
+
+        .result {
+            display: none;
+            margin-top: 30px;
+            padding: 28px;
+            border-radius: 16px;
+            border-left: 6px solid #ff9800;
+            background: #fff8e1;
+        }
+
+        .result h2 {
+            color: #e65100;
+            margin-bottom: 10px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            background: #ffe0b2;
+            color: #e65100;
+            font-weight: bold;
+            margin: 5px 0 18px;
+        }
+
+        .result-description {
+            line-height: 1.7;
+            color: #5d4037;
+            margin-bottom: 20px;
+        }
+
+        /* ================= ANALYSIS DETAILS ================= */
+
+        .section-title {
+            color: #143b59;
+            margin: 25px 0 15px;
+            font-size: 20px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .detail-card {
+            background: white;
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid #eeeeee;
+        }
+
+        .detail-card small {
+            display: block;
+            color: #78909c;
+            margin-bottom: 6px;
+        }
+
+        .detail-card strong {
+            color: #263238;
+        }
+
+        /* ================= WARNING SIGNS ================= */
+
+        .warning-list {
+            padding-left: 22px;
+            color: #6d3030;
+            line-height: 1.8;
+        }
+
+        .warning-list li {
+            margin-bottom: 5px;
+        }
+
+        .no-warning {
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        /* ================= DEMO NOTICE ================= */
+
+        .demo-notice {
+            margin-top: 25px;
+            padding: 18px;
+            background: #eaf6ff;
+            border-radius: 12px;
+            border-left: 5px solid #2196f3;
+            color: #24506d;
+            line-height: 1.6;
+        }
+
+        .demo-notice strong {
+            color: #143b59;
+        }
+
+        /* ================= PAGE LINKS ================= */
+
+        .page-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .page-link {
+            text-decoration: none;
+            background: #143b59;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .page-link:hover {
+            background: #2196f3;
+        }
+
+        /* ================= TRUSTED SOURCES ================= */
+
+        .sources {
+            margin-top: 35px;
+            background: #eef8ff;
+            padding: 28px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .sources h2 {
+            color: #143b59;
+            margin-bottom: 10px;
+        }
+
+        .sources p {
+            color: #607d8b;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .source-list {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .source {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            color: #143b59;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #143b59;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            font-size: 14px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 850px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .verify-box {
+                padding: 25px 18px;
+            }
+
+            .hero {
+                padding-top: 45px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav>
+
+        <div class="logo">
+            Mausam<span>360</span>
+        </div>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="weather.html">Weather</a>
+            </li>
+
+            <li>
+                <a href="alerts.html">Alerts</a>
+            </li>
+
+            <li>
+                <a href="affected-area.html">Affected Areas</a>
+            </li>
+
+            <li>
+                <a href="news.html">News</a>
+            </li>
+
+            <li>
+                <a href="verify.html" class="active">Verify</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <h1>
+            Verify <span>Information</span>
+        </h1>
+
+        <p>
+            Saw a weather or disaster-related claim online?
+            Analyse it for common misinformation warning signs
+            before sharing it.
+        </p>
+
+    </section>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <div class="container">
+
+        <div class="verify-box">
+
+            <h2>🔎 Check a Claim</h2>
+
+            <p class="instruction">
+                Paste the weather or disaster-related message you saw
+                on WhatsApp, Instagram, Facebook or another platform.
+            </p>
+
+            <textarea id="claimInput"
+                placeholder="Example: BREAKING! Massive cyclone will hit Surat tonight. Forward this to everyone!"></textarea>
+
+
+            <button class="verify-btn" onclick="analyseClaim()">
+                VERIFY INFORMATION
+            </button>
+
+
+            <!-- Example buttons -->
+
+            <div class="examples">
+
+                <strong>Try an example:</strong>
+
+                <button class="example-btn" onclick="useSuspiciousExample()">
+                    Suspicious Forward
+                </button>
+
+                <button class="example-btn" onclick="useDetailedExample()">
+                    Detailed Message
+                </button>
+
+            </div>
+
+
+            <!-- ================= RESULT ================= -->
+
+            <div class="result" id="result">
+
+                <h2 id="resultTitle">
+                    🟠 UNVERIFIED
+                </h2>
+
+                <div class="status-badge" id="warningLevel">
+                    Warning-sign level: Medium
+                </div>
+
+                <p class="result-description" id="resultDescription">
+                    This claim has not been verified against live official data.
+                </p>
+
+
+                <!-- Analysis Details -->
+
+                <h3 class="section-title">
+                    What we found in the text
+                </h3>
+
+                <div class="details-grid">
+
+                    <div class="detail-card">
+                        <small>Hazard / Event</small>
+                        <strong id="hazardResult">
+                            Not detected
+                        </strong>
+                    </div>
+
+                    <div class="detail-card">
+                        <small>Place</small>
+                        <strong id="placeResult">
+                            Not detected
+                        </strong>
+                    </div>
+
+                    <div class="detail-card">
+                        <small>Date / Time</small>
+                        <strong id="dateResult">
+                            Not detected
+                        </strong>
+                    </div>
+
+                    <div class="detail-card">
+                        <small>Official Source Mentioned</small>
+                        <strong id="sourceResult">
+                            No
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <!-- Warning Signs -->
+
+                <h3 class="section-title">
+                    🚩 Warning Signs
+                </h3>
+
+                <ul class="warning-list" id="warningList">
+                </ul>
+
+
+                <!-- Demo explanation -->
+
+                <div class="demo-notice">
+
+                    <strong>Important:</strong><br>
+
+                    Mausam360 is currently performing
+                    <strong>text-based heuristic analysis</strong>.
+                    This means it looks for common warning signs in the
+                    wording of a claim.
+
+                    <br><br>
+
+                    <strong>
+                        This result does NOT prove that the claim is true
+                        or false.
+                    </strong>
+
+                    Real verification against official weather and
+                    disaster information will be added in a later stage.
+
+                </div>
+
+
+                <!-- Links -->
+
+                <div class="page-links">
+
+                    <a href="alerts.html" class="page-link">
+                        🚨 Check Alerts
+                    </a>
+
+                    <a href="affected-area.html" class="page-link">
+                        📍 Check Affected Areas
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= TRUSTED SOURCES ================= -->
+
+        <div class="sources">
+
+            <h2>🛡️ Trusted Sources</h2>
+
+            <p>
+                For important weather and disaster information,
+                always compare claims with reliable official sources.
+            </p>
+
+            <div class="source-list">
+
+                <div class="source">
+                    🌦️ IMD
+                </div>
+
+                <div class="source">
+                    📰 PIB Fact Check
+                </div>
+
+                <div class="source">
+                    🚨 Government Disaster Authorities
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        © 2026 Mausam360 | Weather & Disaster Information Hub
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        async function analyseClaim() {
+
+            const claim =
+                document.getElementById("claimInput").value.trim();
+
+            const result =
+                document.getElementById("result");
+
+            const resultTitle =
+                document.getElementById("resultTitle");
+
+            const warningLevel =
+                document.getElementById("warningLevel");
+
+            const resultDescription =
+                document.getElementById("resultDescription");
+
+            const warningList =
+                document.getElementById("warningList");
+
+            const verifyBtn =
+                document.querySelector(".verify-btn");
+
+
+            /* ==========================================
+               CHECK EMPTY INPUT
+            ========================================== */
+
+            if (claim === "") {
+
+                result.style.display = "block";
+
+                resultTitle.textContent =
+                    "⚠️ Please Enter Information";
+
+                warningLevel.textContent =
+                    "No claim entered";
+
+                resultDescription.textContent =
+                    "Please paste a weather or disaster-related claim before clicking verify.";
+
+                warningList.textContent = "";
+
+                const emptyLi = document.createElement("li");
+                emptyLi.textContent = "Please enter some information to analyse.";
+                warningList.appendChild(emptyLi);
+
+                document.getElementById("hazardResult").textContent =
+                    "Not detected";
+
+                document.getElementById("placeResult").textContent =
+                    "Not detected";
+
+                document.getElementById("dateResult").textContent =
+                    "Not detected";
+
+                document.getElementById("sourceResult").textContent =
+                    "Not checked";
+
+                return;
+            }
+
+
+            /* ==========================================
+               PREPARE TEXT
+            ========================================== */
+
+            const text = claim.toLowerCase();
+
+            let warnings = [];
+
+            let score = 0;
+
+
+            /* ==========================================
+               HAZARD DETECTION
+            ========================================== */
+
+            const hazards = {
+
+                "Flood": [
+                    "flood",
+                    "flooding",
+                    "waterlogging"
+                ],
+
+                "Cyclone": [
+                    "cyclone",
+                    "hurricane",
+                    "storm"
+                ],
+
+                "Earthquake": [
+                    "earthquake",
+                    "tremor",
+                    "quake"
+                ],
+
+                "Heavy Rainfall": [
+                    "heavy rain",
+                    "heavy rainfall",
+                    "extreme rain",
+                    "rainfall"
+                ],
+
+                "Heatwave": [
+                    "heatwave",
+                    "heat wave",
+                    "extreme heat"
+                ],
+
+                "Landslide": [
+                    "landslide",
+                    "land slide"
+                ],
+
+                "Thunderstorm": [
+                    "thunderstorm",
+                    "thunder storm"
+                ]
+
+            };
+
+
+            let detectedHazards = [];
+
+            for (const hazard in hazards) {
+
+                for (const keyword of hazards[hazard]) {
+
+                    if (text.includes(keyword)) {
+
+                        if (!detectedHazards.includes(hazard)) {
+
+                            detectedHazards.push(hazard);
+
+                        }
+
+                        break;
+                    }
+                }
+            }
+
+
+            /* ==========================================
+               LOCATION DETECTION
+            ========================================== */
+
+            const places = [
+
+                "Ahmedabad",
+                "Surat",
+                "Vadodara",
+                "Rajkot",
+                "Vapi",
+                "Valsad",
+                "Mumbai",
+                "Delhi",
+                "Chennai",
+                "Kolkata",
+                "Bengaluru",
+                "Hyderabad",
+                "Pune",
+                "Gandhinagar",
+                "Jammu",
+                "Gujarat",
+                "Maharashtra"
+            ];
+
+
+            let detectedPlaces = [];
+
+            for (const place of places) {
+
+                if (text.includes(place.toLowerCase())) {
+
+                    detectedPlaces.push(place);
+
+                }
+            }
+
+
+            /* ==========================================
+               DATE / TIME DETECTION
+            ========================================== */
+
+            const timeWords = [
+
+                "today",
+                "tonight",
+                "tomorrow",
+                "yesterday",
+                "morning",
+                "evening",
+                "afternoon",
+                "night",
+                "this week",
+                "next week",
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday",
+                "saturday",
+                "sunday"
+
+            ];
+
+
+            let dateFound = false;
+
+            for (const word of timeWords) {
+
+                if (text.includes(word)) {
+
+                    dateFound = true;
+                    break;
+
+                }
+
+            }
+
+
+            /* ==========================================
+               OFFICIAL SOURCE DETECTION
+            ========================================== */
+
+            const officialSources = [
+
+                "imd",
+                "india meteorological department",
+                "ndma",
+                "government",
+                "govt",
+                "pib",
+                "official",
+                "disaster management"
+
+            ];
+
+
+            let sourceFound = false;
+
+            for (const source of officialSources) {
+
+                if (text.includes(source)) {
+
+                    sourceFound = true;
+                    break;
+
+                }
+
+            }
+
+
+            /* ==========================================
+               WARNING SIGN 1
+               NO SOURCE
+            ========================================== */
+
+            if (!sourceFound) {
+
+                warnings.push(
+                    "No official or trusted source is mentioned."
+                );
+
+                score += 2;
+
+            }
+
+
+            /* ==========================================
+               WARNING SIGN 2
+               NO DATE / TIME
+            ========================================== */
+
+            if (!dateFound) {
+
+                warnings.push(
+                    "The message does not clearly mention a date or time."
+                );
+
+                score += 1;
+
+            }
+
+
+            /* ==========================================
+               WARNING SIGN 3
+               FORWARD / SHARE LANGUAGE
+            ========================================== */
+
+            const forwardWords = [
+
+                "forward",
+                "share this",
+                "share immediately",
+                "send to everyone",
+                "send this to",
+                "forward to everyone",
+                "spread the word"
+
+            ];
+
+
+            let forwardFound = false;
+
+            for (const word of forwardWords) {
+
+                if (text.includes(word)) {
+
+                    forwardFound = true;
+                    break;
+
+                }
+
+            }
+
+
+            if (forwardFound) {
+
+                warnings.push(
+                    "The message asks people to forward or share it urgently."
+                );
+
+                score += 2;
+
+            }
+
+
+            /* ==========================================
+               WARNING SIGN 4
+               ALL CAPS
+            ========================================== */
+
+            const lettersOnly =
+                claim.replace(/[^a-zA-Z]/g, "");
+
+            const uppercaseLetters =
+                claim.replace(/[^A-Z]/g, "");
+
+            if (
+                lettersOnly.length >= 20 &&
+                uppercaseLetters.length / lettersOnly.length > 0.65
+            ) {
+
+                warnings.push(
+                    "The message uses a large amount of CAPITAL LETTERS."
+                );
+
+                score += 2;
+
+            }
+
+
+            /* ==========================================
+               WARNING SIGN 5
+               EXCESSIVE !
+            ========================================== */
+
+            const exclamationCount =
+                (claim.match(/!/g) || []).length;
+
+            if (exclamationCount >= 3) {
+
+                warnings.push(
+                    "The message uses many exclamation marks."
+                );
+
+                score += 1;
+
+            }
+
+
+            /* ==========================================
+               WARNING SIGN 6
+               PANIC / ABSOLUTE WORDING
+            ========================================== */
+
+            const panicWords = [
+
+                "breaking",
+                "urgent",
+                "100% confirmed",
+                "guaranteed",
+                "everyone must",
+                "media is hiding",
+                "do not ignore",
+                "alert everyone",
+                "massive disaster"
+
+            ];
+
+
+            let panicFound = false;
+
+            for (const word of panicWords) {
+
+                if (text.includes(word)) {
+
+                    panicFound = true;
+                    break;
+
+                }
+
+            }
+
+
+            if (panicFound) {
+
+                warnings.push(
+                    "The message uses sensational, absolute or panic-inducing wording."
+                );
+
+                score += 2;
+
+            }
+
+
+            /* ==========================================
+               WARNING SIGN 7
+               EXTREME RAINFALL NUMBERS
+            ========================================== */
+
+            const rainfallNumbers =
+                claim.match(/\b\d+(?:\.\d+)?\s*mm\b/gi) || [];
+
+            let extremeRainFound = false;
+
+            for (const rainfall of rainfallNumbers) {
+
+                const number =
+                    parseFloat(rainfall);
+
+                if (number >= 1000) {
+
+                    extremeRainFound = true;
+                    break;
+
+                }
+
+            }
+
+
+            if (extremeRainFound) {
+
+                warnings.push(
+                    "The message mentions an unusually extreme rainfall number."
+                );
+
+                score += 2;
+
+            }
+
+
+            /* ==========================================
+               WARNING LEVEL
+            ========================================== */
+
+            let level = "Low";
+
+            if (score >= 6) {
+
+                level = "High";
+
+            } else if (score >= 3) {
+
+                level = "Medium";
+
+            }
+
+
+            /* ==========================================
+               DISPLAY LOADING STATE
+            ========================================== */
+
+            if (verifyBtn) {
+                verifyBtn.disabled = true;
+                verifyBtn.textContent = "VERIFYING...";
+            }
+
+            result.style.display = "block";
+            resultTitle.textContent = "⏳ Verifying Claim...";
+            warningLevel.textContent = "Connecting to backend...";
+            resultDescription.textContent = "Checking claim against Mausam360 backend service at http://localhost:3000/api/verify...";
+
+            result.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+
+            /* ==========================================
+               SEND CLAIM TO BACKEND (POST /api/verify)
+            ========================================== */
+
+            try {
+                const response = await fetch("http://localhost:3000/api/verify", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ claim: claim })
+                });
+
+                if (!response.ok) {
+                    let errorMsg = "The verification service returned status code " + response.status + ".";
+                    try {
+                        const errorData = await response.json();
+                        if (errorData && errorData.error) {
+                            errorMsg = errorData.error;
+                        }
+                    } catch (_) { }
+
+                    resultTitle.textContent = "⚠️ Backend Error";
+                    warningLevel.textContent = "Status: " + response.status;
+                    resultDescription.textContent = errorMsg;
+                    return;
+                }
+
+                const data = await response.json();
+
+                /* ==========================================
+                   DISPLAY BACKEND RESULT & EXPLANATION
+                ========================================== */
+
+                if (data.result === "DEMO_MATCH") {
+                    resultTitle.textContent =
+                        "🔵 DEMO_MATCH (Demonstration Data Match)";
+
+                    warningLevel.textContent =
+                        "Matched Demonstration Record (NOT Live Official Data) • Warning signs: " + level;
+
+                    let desc = data.explanation;
+                    if (Array.isArray(data.matchedDemoAlerts) && data.matchedDemoAlerts.length > 0) {
+                        const alertSummaries = data.matchedDemoAlerts.map(function (alert) {
+                            return alert.hazard + " in " + alert.location + " (" + alert.time + "): " + alert.description;
+                        }).join("; ");
+                        desc += " [Demonstration record details: " + alertSummaries + "]";
+                    }
+
+                    resultDescription.textContent = desc;
+
+                } else {
+                    // UNVERIFIED
+                    resultTitle.textContent =
+                        "🟠 " + (data.result || "UNVERIFIED");
+
+                    warningLevel.textContent =
+                        "Insufficient Evidence • Warning-sign level: " + level;
+
+                    resultDescription.textContent =
+                        data.explanation ||
+                        "No matching demonstration record was found, or the available information was insufficient. This does not mean the claim is false.";
+                }
+
+                /* ==========================================
+                   DISPLAY DETECTED INFORMATION
+                   (Prefer backend detected hazards/places)
+                ========================================== */
+
+                const backendHazards = Array.isArray(data.detectedHazards) && data.detectedHazards.length > 0
+                    ? data.detectedHazards.join(", ")
+                    : (detectedHazards.length > 0 ? detectedHazards.join(", ") : "Not detected");
+
+                const backendPlaces = Array.isArray(data.detectedPlaces) && data.detectedPlaces.length > 0
+                    ? data.detectedPlaces.join(", ")
+                    : (detectedPlaces.length > 0 ? detectedPlaces.join(", ") : "Not detected");
+
+                document.getElementById("hazardResult").textContent = backendHazards;
+                document.getElementById("placeResult").textContent = backendPlaces;
+                document.getElementById("dateResult").textContent = dateFound ? "Yes" : "No";
+                document.getElementById("sourceResult").textContent = sourceFound ? "Yes" : "No";
+
+                /* ==========================================
+                   DISPLAY WARNING SIGNS
+                ========================================== */
+
+                warningList.textContent = "";
+
+                if (warnings.length === 0) {
+                    const li = document.createElement("li");
+                    li.className = "no-warning";
+                    li.textContent = "No major warning signs detected in the wording.";
+                    warningList.appendChild(li);
+                } else {
+                    warnings.forEach(function (warning) {
+                        const li = document.createElement("li");
+                        li.textContent = warning;
+                        warningList.appendChild(li);
+                    });
+                }
+
+            } catch (error) {
+                console.error("Backend error:", error);
+
+                resultTitle.textContent =
+                    "⚠️ Backend Unavailable";
+
+                warningLevel.textContent =
+                    "Offline / Connection Failed";
+
+                resultDescription.textContent =
+                    "Unable to connect to the Mausam360 backend at http://localhost:3000/api/verify. " +
+                    "Please ensure the backend server is running with 'node server.js'. " +
+                    "Local heuristic warning signs for this text are shown below.";
+
+                // Still show the local heuristic results
+                document.getElementById("hazardResult").textContent =
+                    detectedHazards.length > 0 ? detectedHazards.join(", ") : "Not detected";
+
+                document.getElementById("placeResult").textContent =
+                    detectedPlaces.length > 0 ? detectedPlaces.join(", ") : "Not detected";
+
+                document.getElementById("dateResult").textContent =
+                    dateFound ? "Yes" : "No";
+
+                document.getElementById("sourceResult").textContent =
+                    sourceFound ? "Yes" : "No";
+
+                warningList.textContent = "";
+
+                if (warnings.length === 0) {
+                    const li = document.createElement("li");
+                    li.className = "no-warning";
+                    li.textContent = "No major warning signs detected in the wording.";
+                    warningList.appendChild(li);
+                } else {
+                    warnings.forEach(function (warning) {
+                        const li = document.createElement("li");
+                        li.textContent = warning;
+                        warningList.appendChild(li);
+                    });
+                }
+
+            } finally {
+                if (verifyBtn) {
+                    verifyBtn.disabled = false;
+                    verifyBtn.textContent = "VERIFY INFORMATION";
+                }
+
+                result.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+
+        }
+
+
+        /* ==========================================
+           EXAMPLE 1
+        ========================================== */
+
+        function useSuspiciousExample() {
+
+            document.getElementById("claimInput").value =
+                "BREAKING!!! MASSIVE CYCLONE WILL HIT SURAT TONIGHT. 5000 mm rain expected. 100% confirmed, media is hiding this. FORWARD TO EVERYONE NOW!!!";
+
+            analyseClaim();
+
+        }
+
+
+        /* ==========================================
+           EXAMPLE 2
+        ========================================== */
+
+        function useDetailedExample() {
+
+            document.getElementById("claimInput").value =
+                "Heavy rainfall is expected in Ahmedabad tomorrow. Please check the latest information from the India Meteorological Department before sharing this message.";
+
+            analyseClaim();
+
+        }
+
+    </script>
+
+</body>
+
+</html>

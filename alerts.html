@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mausam360 | Disaster Alerts</title>
+
+  <style>
+    /* =========================
+       BASIC
+    ========================= */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f7f9fb;
+      color: #17324d;
+    }
+
+
+    /* =========================
+       NAVBAR
+    ========================= */
+
+    nav {
+      height: 70px;
+      background: white;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      padding: 0 7%;
+
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: #1769aa;
+    }
+
+    .logo span {
+      color: #00a896;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #e63946;
+    }
+
+    .active {
+      color: #e63946 !important;
+      font-weight: bold !important;
+    }
+
+
+    /* =========================
+       HEADER
+    ========================= */
+
+    .header {
+      text-align: center;
+
+      padding: 65px 20px;
+
+      background:
+        linear-gradient(135deg,
+          #fff0f0,
+          #fff7f7);
+
+      border-bottom: 1px solid #ffd4d4;
+    }
+
+    .header h1 {
+      font-size: 44px;
+      color: #b91c2b;
+
+      margin-bottom: 15px;
+    }
+
+    .header p {
+      color: #667781;
+      font-size: 17px;
+    }
+
+
+    /* BLINKING HEADER SIREN */
+
+    .header-alert-icon {
+      display: inline-block;
+
+      animation:
+        sirenBlink 1.2s ease-in-out infinite;
+    }
+
+    @keyframes sirenBlink {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.35;
+        transform: scale(1.18);
+      }
+
+    }
+
+
+    /* =========================
+       ALERT CONTAINER
+    ========================= */
+
+    .alerts-container {
+      width: 90%;
+      max-width: 1000px;
+
+      margin: 45px auto 70px;
+    }
+
+
+    /* =========================
+       ALERT CARD
+    ========================= */
+
+    .alert-card {
+
+      background: white;
+
+      border-radius: 16px;
+
+      margin-bottom: 25px;
+
+      padding: 25px;
+
+      box-shadow:
+        0 6px 25px rgba(0, 0, 0, 0.08);
+
+      border-left: 7px solid #e63946;
+
+      transition: 0.3s;
+    }
+
+    .alert-card:hover {
+      transform: translateY(-4px);
+
+      box-shadow:
+        0 10px 30px rgba(230, 57, 70, 0.15);
+    }
+
+
+    /* =========================
+       ALERT TOP
+    ========================= */
+
+    .alert-top {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      margin-bottom: 18px;
+    }
+
+    .alert-title {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 15px;
+    }
+
+
+    /* ALERT ICON */
+
+    .alert-icon {
+
+      font-size: 40px;
+
+      display: inline-block;
+
+      animation:
+        alertIconBlink 1.8s ease-in-out infinite;
+    }
+
+    @keyframes alertIconBlink {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.55;
+        transform: scale(1.12);
+      }
+
+    }
+
+
+    .alert-title h2 {
+      font-size: 22px;
+
+      color: #9f1d2b;
+
+      margin-bottom: 5px;
+    }
+
+    .alert-title p {
+      color: #7b858c;
+    }
+
+
+    /* =========================
+       STATUS
+    ========================= */
+
+    .status {
+
+      background: #ffe1e1;
+
+      color: #c62828;
+
+      padding: 7px 15px;
+
+      border-radius: 20px;
+
+      font-size: 13px;
+
+      font-weight: bold;
+    }
+
+
+    /* =========================
+       ALERT INFORMATION
+    ========================= */
+
+    .alert-info {
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, 1fr);
+
+      gap: 15px;
+
+      margin: 20px 0;
+    }
+
+    .info-box {
+
+      background: #fff6f6;
+
+      padding: 16px;
+
+      border-radius: 10px;
+
+      border: 1px solid #ffe0e0;
+    }
+
+    .info-box small {
+
+      display: block;
+
+      color: #8a7777;
+
+      margin-bottom: 6px;
+    }
+
+    .info-box strong {
+
+      color: #a51e2b;
+
+      font-size: 15px;
+    }
+
+
+    /* =========================
+       DESCRIPTION
+    ========================= */
+
+    .alert-description {
+
+      color: #596b76;
+
+      line-height: 1.7;
+
+      margin-bottom: 20px;
+    }
+
+
+    /* =========================
+       DETAILS BUTTON
+    ========================= */
+
+    .details-btn {
+
+      border: none;
+
+      background: #e63946;
+
+      color: white;
+
+      padding: 12px 22px;
+
+      border-radius: 8px;
+
+      cursor: pointer;
+
+      font-weight: bold;
+
+      transition: 0.3s;
+    }
+
+    .details-btn:hover {
+
+      background: #c62836;
+
+      transform: translateY(-2px);
+    }
+
+
+    /* =========================
+       STAY SAFE BOX
+    ========================= */
+
+    .safe-box {
+
+      background:
+        linear-gradient(135deg,
+          #fff0f0,
+          #fff8f8);
+
+      border: 1px solid #ffcaca;
+
+      border-left: 7px solid #e63946;
+
+      padding: 28px;
+
+      border-radius: 14px;
+
+      margin-top: 35px;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 20px;
+
+      box-shadow:
+        0 5px 20px rgba(230, 57, 70, 0.08);
+    }
+
+
+    /* STAY SAFE ICON */
+
+    .safe-icon {
+
+      font-size: 45px;
+
+      display: inline-block;
+
+      animation:
+        safeBlink 1.8s ease-in-out infinite;
+    }
+
+    @keyframes safeBlink {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.4;
+        transform: scale(1.15);
+      }
+
+    }
+
+
+    .safe-box h2 {
+
+      color: #b91c2b;
+
+      margin-bottom: 7px;
+    }
+
+    .safe-box p {
+
+      color: #725f5f;
+
+      line-height: 1.6;
+    }
+
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+
+      background: #12344d;
+
+      color: white;
+
+      text-align: center;
+
+      padding: 40px 20px;
+    }
+
+    footer h2 {
+      margin-bottom: 10px;
+    }
+
+    footer p {
+      color: #c6d5df;
+    }
+
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media (max-width: 700px) {
+
+      .nav-links {
+        display: none;
+      }
+
+      .header h1 {
+        font-size: 32px;
+      }
+
+      .alert-top {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 15px;
+      }
+
+      .alert-info {
+
+        grid-template-columns: 1fr;
+      }
+
+      .safe-box {
+
+        align-items: flex-start;
+      }
+
+    }
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <!-- =========================
+       NAVBAR
+  ========================= -->
+
+  <nav>
+
+    <div class="logo">
+      Mausam<span>360</span>
+    </div>
+
+    <ul class="nav-links">
+
+      <li>
+        <a href="index.html">
+          Home
+        </a>
+      </li>
+
+      <li>
+        <a href="weather.html">
+          Weather
+        </a>
+      </li>
+
+      <li>
+        <a href="alerts.html" class="active">
+          Alerts
+        </a>
+      </li>
+
+      <li>
+        <a href="affected-area.html">
+          Affected Areas
+        </a>
+      </li>
+
+      <li>
+        <a href="news.html">
+          News
+        </a>
+      </li>
+
+      <li>
+        <a href="verify.html">
+          Verify
+        </a>
+      </li>
+
+    </ul>
+
+  </nav>
+
+
+  <!-- =========================
+       HEADER
+  ========================= -->
+
+  <section class="header">
+
+    <h1>
+
+      <span class="header-alert-icon">
+        🚨
+      </span>
+
+      Disaster Alerts
+
+    </h1>
+
+    <p>
+      Stay informed about important weather
+      and disaster warnings.
+    </p>
+
+  </section>
+
+
+  <!-- =========================
+       ALERTS
+  ========================= -->
+
+  <main class="alerts-container">
+
+
+    <!-- =========================
+         ALERT 1
+    ========================= -->
+
+    <div class="alert-card">
+
+      <div class="alert-top">
+
+        <div class="alert-title">
+
+          <div class="alert-icon">
+            🌧️
+          </div>
+
+          <div>
+
+            <h2>
+              Heavy Rainfall Warning
+            </h2>
+
+            <p>
+              Gujarat Region
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="status">
+          ACTIVE
+        </div>
+
+      </div>
+
+
+      <div class="alert-info">
+
+        <div class="info-box">
+
+          <small>
+            📍 Location
+          </small>
+
+          <strong>
+            Gujarat
+          </strong>
+
+        </div>
+
+
+        <div class="info-box">
+
+          <small>
+            ⚠️ Severity
+          </small>
+
+          <strong>
+            Moderate
+          </strong>
+
+        </div>
+
+
+        <div class="info-box">
+
+          <small>
+            🕐 Updated
+          </small>
+
+          <strong>
+            Today
+          </strong>
+
+        </div>
+
+      </div>
+
+
+      <p class="alert-description">
+
+        Heavy rainfall may occur in some areas.
+        Residents are advised to stay updated with
+        official weather and emergency information.
+
+      </p>
+
+
+      <button class="details-btn" onclick="showDetails('Heavy Rainfall Warning')">
+
+        View Details
+
+      </button>
+
+    </div>
+
+
+
+    <!-- =========================
+         ALERT 2
+    ========================= -->
+
+    <div class="alert-card">
+
+      <div class="alert-top">
+
+        <div class="alert-title">
+
+          <div class="alert-icon">
+            🌊
+          </div>
+
+          <div>
+
+            <h2>
+              Flood Watch
+            </h2>
+
+            <p>
+              Low-Lying Areas
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="status">
+          MONITOR
+        </div>
+
+      </div>
+
+
+      <div class="alert-info">
+
+        <div class="info-box">
+
+          <small>
+            📍 Area
+          </small>
+
+          <strong>
+            Selected Regions
+          </strong>
+
+        </div>
+
+
+        <div class="info-box">
+
+          <small>
+            ⚠️ Severity
+          </small>
+
+          <strong>
+            Moderate
+          </strong>
+
+        </div>
+
+
+        <div class="info-box">
+
+          <small>
+            🕐 Updated
+          </small>
+
+          <strong>
+            Today
+          </strong>
+
+        </div>
+
+      </div>
+
+
+      <p class="alert-description">
+
+        Water levels may increase in areas receiving
+        heavy rainfall. Monitor official updates and
+        avoid unnecessary travel through flooded roads.
+
+      </p>
+
+
+      <button class="details-btn" onclick="showDetails('Flood Watch')">
+
+        View Details
+
+      </button>
+
+    </div>
+
+
+
+    <!-- =========================
+         STAY SAFE
+    ========================= -->
+
+    <div class="safe-box">
+
+      <div class="safe-icon">
+        🛡️
+      </div>
+
+      <div>
+
+        <h2>
+          Stay Safe
+        </h2>
+
+        <p>
+
+          Always follow instructions from official
+          disaster management authorities during
+          emergencies.
+
+        </p>
+
+      </div>
+
+    </div>
+
+
+  </main>
+
+
+  <!-- =========================
+       FOOTER
+  ========================= -->
+
+  <footer>
+
+    <h2>
+      🌦️ Mausam360
+    </h2>
+
+    <p>
+      Weather information. Disaster awareness.
+      Better preparedness.
+    </p>
+
+  </footer>
+
+
+  <!-- =========================
+       JAVASCRIPT
+  ========================= -->
+
+  <script>
+
+    function showDetails(alertName) {
+
+      alert(
+        alertName +
+        "\n\nDetailed information will be connected " +
+        "to real-time official data later."
+      );
+
+    }
+
+  </script>
+
+
+</body>
+
+</html>
